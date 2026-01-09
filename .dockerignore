@@ -1,0 +1,38 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Version control
+.git/
+.gitignore
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Documentation
+README.md
+*.md
+
+# Docker files (exclude other Dockerfiles from specific builds)
+Dockerfile.dev
+Dockerfile.test
+Dockerfile.prod
+
+# Testing
+tests/
+test_*.py
+*_test.py
+.pytest_cache/

@@ -1,0 +1,26 @@
+FROM python:3.11-slim AS builder
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+FROM builder AS test
+
+RUN pip install --no-cache-dir pytest flask-testing
+
+RUN echo "Test stage is ready -- run the pytest manually or in CI/CD"
+
+FROM python:3.11-slim AS production
+
+WORKDIR /app
+
+COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+COPY --from=builder /app /app
+
+EXPOSE 5000
+
+ENV FLASK_ENV=testing
+CMD ["python","app.py"]
